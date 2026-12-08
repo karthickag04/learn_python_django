@@ -1,0 +1,2 @@
+django project creation with main and accounts from scratch
+https://chatgpt.com/share/6b179f76-e3d4-83ee-a32f-afac24ff8c27
