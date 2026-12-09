@@ -1,2 +1,5 @@
 django project creation with main and accounts from scratch
 https://chatgpt.com/share/6b179f76-e3d4-83ee-a32f-afac24ff8c27
+
+chat ref for project creation - short code
+https://chatgpt.com/share/6b18f8bd-718c-83ee-a8f9-cd1792b2e07c
