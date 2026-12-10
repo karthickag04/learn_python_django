@@ -1,0 +1,193 @@
+step 1:
+
+create environment using
+python -m venv django_run
+
+
+then get inside the script folder using cd command and the use "activate" to activate the django_run environment
+then come back to root folder by using cd..
+
+step 2 
+-must activate your "django_run"  then install django using
+
+pip install django
+alternate for specific version
+pip install django=5.2
+
+
+step 3:
+
+then under root folder in terminal use the below command for creating new project
+
+django-admin startproject config collegesite
+
+step 3a: optional
+
+then if you wanted to run then use - its not needed
+go inside collegesite> then run
+python manage.py runserver 
+
+and to stop the running project use "ctrl + c" in terminal
+
+
+step 4:
+
+adding templates in root folder and adding statics in root folder with css/ js/ images and editing "settings.py" file under config folder which is inside the collegesite folder
+
+folder structure should be like
+
+collegesite
+ |
+ config
+ |
+ static
+   |
+   css/
+   js/
+   images/ 
+ |
+ templates
+   |
+    base.html
+
+then edit settings.py to add static files
+
+find:
+
+STATIC_URL="static/"
+
+then below add this code
+
+STATICFILES_DIRS = [
+    BASE_DIR / 'static',
+]
+
+
+then modify settings.py for templates
+
+find TEMPLATES in settings
+  "DIRS": [],
+
+then modify that with
+
+  "DIRS": [BASE_DIR/"templates"],
+
+
+
+
+
+step 5:
+create new apps and add that under settings.py
+
+first app creation "main" use this below commad under collegesite folder in terminal
+
+python manage.py startapp main
+
+the open settings.py under config and add this main under the "INSTALLED_APPS" setting
+
+
+then create template folder under main
+us cd in terminal and go inside and create folder named templates/main under main app or else use file explorer in sidebar and right click on the main folder and create templates folder then right click on the templates folder and create another folder named as main
+
+main/templates/main/
+
+then under that main folder create files like 
+index.html
+about.html
+services.html
+download.html etc.
+
+and also create base.html file under templates folder but in the root folder of collegesite/templates/base.html
+
+
+then create new file names ad urls.py under main/urls.py
+
+after creation add these
+
+from django.urls import path
+
+urlpatterns = [
+    
+]
+
+
+then make sure to find config/urls.py and include this main/urls location using importing "include"
+
+modify like this
+
+from django.urls import path, include # add include
+urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("", include("main.urls")) # add this new line
+]
+
+
+step 6:
+
+then open each html file and add some html codes with h1 tag saying its name 
+
+step 7:
+
+then open views.py under main/views.py then add this method
+
+def index(request):
+    return render(request, "main/index.html")
+
+
+the  open main/urls.py and modify the file and import views and add one more path with empty "" to call index method from views 
+
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path("",views.index, name="index"),
+    
+]
+
+then if you want save all the files and run by going to collegesite in terminal and use
+python manage.py runserver
+
+then index page opens under http://127.0.0.1:8000/ this port
+
+then do the same steps for about and services and other html pages under main/views.py and main/urls.py like the given below
+
+
+main/views.py
+
+
+from django.shortcuts import render
+
+# Create your views here.
+
+
+def index(request):
+    return render(request, "main/index.html")
+
+
+def about(request):
+    return render(request, "main/about.html")
+
+
+
+
+
+
+main/urls.py
+
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path("",views.index, name="index"),
+    path("about/" , views.about, name="about")
+    
+    
+]
+
+
+then save all the files and run again if already running then type this in chrome url then you can see the other pages
+
+http://127.0.0.1:8000/about/
+http://127.0.0.1:8000/contact/
+http://127.0.0.1:8000/services/
+
